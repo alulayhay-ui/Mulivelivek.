@@ -5,110 +5,361 @@
   <title>Mulivelivek 初鹿部落｜首頁</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>
-    :root { --bg: #f7f3ec; --bg-soft: #fffdf8; --card: #ffffff; --border: #e3ddcf; --accent: #c58543; --accent-dark: #92572a; --text: #2f2415; --muted: #7b6d5c; --black: #1b130b; }
-- { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+    :root {
+      --bg: #f7f3ec;
+      --bg-soft: #fffdf8;
+      --card: #ffffff;
+      --border: #e3ddcf;
+      --accent: #c58543;
+      --accent-dark: #92572a;
+      --text: #2f2415;
+      --muted: #7b6d5c;
+      --black: #1b130b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
     a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
-    .btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
-    .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent-dark); }
-    .btn-outline:hover { background: var(--accent); color: #fff; }
+    /* 按鈕樣式（確保不超出容器） */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(146, 87, 42, 0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+    }
 
-    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); color: #fff; }
-    .header-inner { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    /* 導覽列 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(27, 19, 11, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: radial-gradient(circle at 30% 20%, #f8e1b4, #c98c46); }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: radial-gradient(circle at 30% 20%, #f8e1b4, #c98c46);
+    }
     .brand-text-main { font-size: 1.1rem; font-weight: 600; }
     .brand-text-sub { font-size: 0.75rem; color: #f5e3bf; letter-spacing: 0.1em; text-transform: uppercase; }
     .header-nav { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 500; }
-    .header-nav a:hover { color: #fff; }
-    .header-cart-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.4); font-size: 0.85rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; }
-    .header-cart-pill:hover { background: rgba(0,0,0,0.6); }
-    .header-cart-count { min-width: 20px; height: 20px; border-radius: 999px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; }
+    .header-nav a { transition: color 0.2s; }
+    .header-nav a:hover { color: #f5e3bf; }
+    .header-cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: background 0.2s;
+    }
+    .header-cart-pill:hover { background: rgba(0, 0, 0, 0.6); }
+    .header-cart-count {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
 
     @media (max-width: 768px) {
       .header-inner { padding: 10px 16px; }
-      .brand { flex: 1; }
-      .header-nav { order: 3; width: 100%; justify-content: center; margin-top: 12px; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+      .brand { flex: 1; min-width: 0; }
+      .brand-text-main { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .header-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 6px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 0.85rem;
+      }
       .header-cart-pill { margin-left: auto; }
     }
 
-    .full-video-hero { position: relative; width: 100%; height: 100vh; overflow: hidden; background: #000; }
-    .video-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .video-bg iframe { position: absolute; top: 50%; left: 50%; width: 150vw; height: 150vh; transform: translate(-50%, -50%); pointer-events: none; border: 0; }
-    .hero-content { position: relative; z-index: 2; text-align: center; color: #fff; max-width: 90%; margin: 0 auto; padding: 20px; top: 50%; transform: translateY(-50%); }
-    .hero-content h1 { font-size: 3rem; margin: 0 0 10px; line-height: 1.2; }
-    .hero-content p { font-size: 1.05rem; margin-bottom: 24px; color: #f6e9cd; line-height: 1.6; }
-    .full-video-hero::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.4); z-index: 1; }
-    
-    @media (max-width: 600px) {
-      .hero-content h1 { font-size: 2.2rem; }
-      .hero-content p { font-size: 0.95rem; }
-      .video-bg iframe { width: 300vw; height: 300vh; } 
+    /* 滿版主視覺影片 */
+    .full-video-hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 520px;
+      overflow: hidden;
+      background: #1b130b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .video-bg iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 56.25vw;
+      min-width: 177.78vh;
+      min-height: 100vh;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      border: 0;
+    }
+    .full-video-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.52));
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      width: 100%;
+      max-width: 680px;
+      padding: 24px 20px;
+    }
+    .hero-kicker {
+      letter-spacing: 0.18em;
+      font-size: 0.9rem;
+      margin: 0 0 10px;
+      color: #f8e1b4;
+      text-transform: uppercase;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      margin: 0 0 14px;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .hero-desc {
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      margin: 0 0 28px;
+      color: #f6e9cd;
+      line-height: 1.7;
     }
 
-    .page { max-width: 1100px; margin: 0 auto; padding: 40px 16px; }
-    .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
-    .section-title { font-size: 1.4rem; font-weight: 700; color: var(--accent-dark); }
+    /* 頁面主內容 */
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 16px 60px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 1.45rem; font-weight: 700; color: var(--accent-dark); }
     .section-sub { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
-    
+    .section-header .btn-outline { padding: 8px 18px; font-size: 0.88rem; }
+
+    /* 商品網格 */
     .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 500px) { .product-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .product-grid { grid-template-columns: 1fr; } }
 
-    .product-card { background: var(--card); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
-    .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+    .product-card {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    a.product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(47, 36, 21, 0.08);
+    }
+    .product-card.is-coming-soon { opacity: 0.65; }
     .product-thumb { position: relative; padding-top: 85%; background: #e5ded1; overflow: hidden; }
     .product-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .product-thumb-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: #4c4032; text-align: center; padding: 10px; }
-    .product-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
     .product-name { font-weight: 600; font-size: 1.05rem; }
-    .product-tagline { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
-    .product-price { margin-top: 4px; font-weight: 700; color: var(--accent-dark); font-size: 1.1rem; }
+    .product-tagline { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+    .product-price { margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--accent-dark); font-size: 1.1rem; }
 
-    .ig-section { margin-top: 60px; padding: 30px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; }
-    .ig-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
-    .ig-sub { font-size: 0.95rem; color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
-    .ig-pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .ig-pill { padding: 6px 12px; border-radius: 999px; border: 1px dashed var(--accent); color: var(--accent-dark); font-size: 0.8rem; }
-    .ig-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    /* IG 社群區塊 */
+    .ig-section {
+      margin-top: 60px;
+      padding: 32px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .ig-info { min-width: 0; }
+    .ig-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .ig-sub { font-size: 0.95rem; color: var(--muted); margin: 0 0 18px; line-height: 1.65; }
+    .ig-pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .ig-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px dashed var(--accent);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+    }
+    .ig-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; min-width: 0; }
     .ig-photo { background: #ddd1c2; border-radius: 12px; padding-top: 100%; position: relative; overflow: hidden; }
-    .ig-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ig-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .ig-photo:hover .ig-img { transform: scale(1.05); }
 
     @media (max-width: 768px) {
-      .ig-section { grid-template-columns: 1fr; padding: 20px; text-align: center; }
+      .ig-section {
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+        text-align: center;
+        gap: 24px;
+      }
       .ig-pill-row { justify-content: center; }
       .ig-section .btn { width: 100%; }
     }
 
-    .site-footer { border-top: 1px solid var(--border); padding: 40px 16px 20px; background: #fffdf8; }
-    .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; font-size: 0.9rem; color: var(--muted); }
+    /* 頁尾 */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 16px 24px;
+      background: var(--bg-soft);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 30px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
     .footer-title { font-weight: 700; color: var(--text); margin-bottom: 8px; font-size: 1rem; }
-    .footer-desc { line-height: 1.6; }
-    .footer-bottom { max-width: 1100px; margin: 30px auto 0; padding-top: 16px; border-top: 1px dashed #e0d6c6; font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
-    
+    .footer-desc { line-height: 1.65; }
+    .footer-payments { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .payment-badge {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 30px auto 0;
+      padding-top: 16px;
+      border-top: 1px dashed #e0d6c6;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    .footer-bottom a:hover { color: var(--accent-dark); }
+
     @media (max-width: 768px) {
       .footer-inner { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .footer-payments { justify-content: center; }
       .footer-bottom { flex-direction: column; text-align: center; align-items: center; }
-      .footer-social, .footer-payments { justify-content: center; display: flex; gap: 8px; margin-top: 8px; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand">
+      <a href="index.html" class="brand">
         <div class="brand-mark"></div>
         <div class="brand-text">
           <div class="brand-text-main">Mulivelivek 初鹿部落</div>
           <div class="brand-text-sub">'inavayan</div>
         </div>
-      </div>
+      </a>
       <nav class="header-nav">
         <a href="index.html">首頁</a>
         <a href="products.html">所有商品</a>
-        <a href="https://lin.ee/6xPW1ZVd">訂單查詢</a>
+        <a href="https://lin.ee/6xPW1ZVd" target="_blank" rel="noopener noreferrer">訂單查詢</a>
       </nav>
       <a href="cart.html" class="header-cart-pill">
         購物車 <span class="header-cart-count" id="headerCartCount">0</span>
@@ -118,12 +369,17 @@
 
   <section class="full-video-hero">
     <div class="video-bg">
-      <iframe src="https://www.youtube.com/embed/CM7T1jdy_bw?autoplay=1&mute=1&loop=1&playlist=CM7T1jdy_bw&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <iframe
+        src="https://www.youtube.com/embed/CM7T1jdy_bw?autoplay=1&mute=1&loop=1&playlist=CM7T1jdy_bw&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+        title="Mulivelivek 初鹿部落形象影片"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
     </div>
     <div class="hero-content">
-      <p style="letter-spacing:0.16em; font-size:0.9rem; margin-bottom:10px; color:#f8e1b4;">'inavayan</p>
+      <p class="hero-kicker">'inavayan</p>
       <h1>Mulivelivek</h1>
-      <p>Mulivelivek 卑南語意指「風吹不進來的地方」<br/>隱蔽處、覆蓋之意-山麓避風之處</p>
+      <p class="hero-desc">Mulivelivek 卑南語意指「風吹不進來的地方」<br />隱蔽處、覆蓋之意－山麓避風之處</p>
       <a href="products.html" class="btn">Shop Now</a>
     </div>
   </section>
@@ -133,47 +389,62 @@
       <div class="section-header">
         <div>
           <div class="section-title">所有商品</div>
-          <div class="section-sub">Mulivelivek初鹿部落限定祭典系列</div>
+          <div class="section-sub">Mulivelivek 初鹿部落限定祭典系列</div>
         </div>
-        <a href="products.html" class="btn btn-outline" style="padding:8px 16px;">查看全部</a>
+        <a href="products.html" class="btn btn-outline">查看全部</a>
       </div>
 
       <div class="product-grid">
         <a href="product-long-sleeve.html" class="product-card">
           <div class="product-thumb">
-            <img src="assets/pic/S__110592122.jpg" alt="年祭限定水洗長袖" class="product-img">
+            <img src="assets/pic/S__110592122.jpg" alt="初鹿部落收穫祭限定提袋" class="product-img" loading="lazy">
           </div>
           <div class="product-body">
             <div class="product-name">初鹿部落收穫祭限定提袋</div>
-            <div class="product-tagline">今年的收穫祭，我們以 「工作裙Sukun」 為主軸推出限定商品。「本圖為設計效果展示，最終呈現以實體為準。」</div>
+            <div class="product-tagline">今年的收穫祭，我們以「工作裙 Sukun」為主軸推出限定商品。「本圖為設計效果展示，最終呈現以實體為準。」</div>
             <div class="product-price">NT$ 200</div>
           </div>
         </a>
-        <div class="product-card" style="opacity:0.6;">
-          <div class="product-thumb"><img src="https://placehold.co/600x600?text=敬請期待" class="product-img"></div>
-          <div class="product-body"><div class="product-name">初鹿限定商品</div><div class="product-tagline">籌備中...</div><div class="product-price">NT$ 0</div></div>
+
+        <div class="product-card is-coming-soon">
+          <div class="product-thumb">
+            <img src="https://placehold.co/600x600?text=敬請期待" alt="初鹿限定商品籌備中" class="product-img" loading="lazy">
+          </div>
+          <div class="product-body">
+            <div class="product-name">初鹿限定商品</div>
+            <div class="product-tagline">籌備中...</div>
+            <div class="product-price">NT$ 0</div>
+          </div>
         </div>
-        <div class="product-card" style="opacity:0.6;">
-          <div class="product-thumb"><img src="https://placehold.co/600x600?text=敬請期待" class="product-img"></div>
-          <div class="product-body"><div class="product-name">初鹿限定周邊</div><div class="product-tagline">籌備中...</div><div class="product-price">NT$ 0</div></div>
+
+        <div class="product-card is-coming-soon">
+          <div class="product-thumb">
+            <img src="https://placehold.co/600x600?text=敬請期待" alt="初鹿限定周邊籌備中" class="product-img" loading="lazy">
+          </div>
+          <div class="product-body">
+            <div class="product-name">初鹿限定周邊</div>
+            <div class="product-tagline">籌備中...</div>
+            <div class="product-price">NT$ 0</div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="ig-section" id="news">
-      <div>
+      <div class="ig-info">
         <div class="ig-title">了解更多｜初鹿事，初鹿人</div>
         <p class="ig-sub">想看更多祭典側拍、田裡的日常、文化站的阿嬤阿公們，歡迎到 IG 追蹤我們。預購時間、取貨公告也會優先更新在那邊。</p>
-        <a class="btn" href="https://www.instagram.com/ulivelivek/" target="_blank">追蹤 Instagram</a>
+        <a class="btn" href="https://www.instagram.com/ulivelivek/" target="_blank" rel="noopener noreferrer">追蹤 Instagram</a>
         <div class="ig-pill-row">
-          <div class="ig-pill">#初鹿部落</div><div class="ig-pill">#祭典限定</div><div class="ig-pill">#部落日常</div>
+          <span class="ig-pill">#初鹿部落</span>
+          <span class="ig-pill">#祭典限定</span>
+          <span class="ig-pill">#部落日常</span>
         </div>
       </div>
       <div class="ig-preview">
-        <!-- 這裡換成圖片 -->
-        <div class="ig-photo"><img src="assets/pic/舞圈.JPG" class="ig-img"></div>
-        <div class="ig-photo"><img src="assets/pic/老照片.jpg" class="ig-img"></div>
-        <div class="ig-photo"><img src="assets/pic/小米.jpg" class="ig-img"></div>
+        <div class="ig-photo"><img src="assets/pic/舞圈.JPG" alt="初鹿部落舞圈" class="ig-img" loading="lazy"></div>
+        <div class="ig-photo"><img src="assets/pic/老照片.jpg" alt="初鹿部落老照片" class="ig-img" loading="lazy"></div>
+        <div class="ig-photo"><img src="assets/pic/小米.jpg" alt="初鹿部落小米" class="ig-img" loading="lazy"></div>
       </div>
     </section>
   </main>
@@ -182,33 +453,45 @@
     <div class="footer-inner">
       <div>
         <div class="footer-title">Mulivelivek 初鹿部落</div>
-        <div class="footer-desc">「Mulivelivek」在卑南語中意指風吹不太進來的地方，是山麓上的避風聚落。<br/>透過衣服與周邊，把初鹿的故事慢慢縫回日常生活。</div>
+        <div class="footer-desc">「Mulivelivek」在卑南語中意指風吹不太進來的地方，是山麓上的避風聚落。<br />透過衣服與周邊，把初鹿的故事慢慢縫回日常生活。</div>
       </div>
       <div>
         <div class="footer-title">本店地址</div>
-        <div class="footer-desc">台東縣卑南鄉初鹿村初鹿二街67巷18號<br/>營業時間與現場販售資訊可於 IG 查看。</div>
-        <div class="footer-payments" style="margin-top:10px; display:flex; gap:8px;">
-          <span style="padding:4px 8px; border:1px solid #ccc; border-radius:4px; font-size:0.8rem;">匯款</span>
-          <span style="padding:4px 8px; border:1px solid #ccc; border-radius:4px; font-size:0.8rem;">7-11 賣貨便</span>
+        <div class="footer-desc">台東縣卑南鄉初鹿村初鹿二街67巷18號<br />營業時間與現場販售資訊可於 IG 查看。</div>
+        <div class="footer-payments">
+          <span class="payment-badge">匯款</span>
+          <span class="payment-badge">7-11 賣貨便</span>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <div>© 2026 Mulivelivek 初鹿部落</div>
       <div style="display:flex; gap:12px;">
-        <a href="https://lin.ee/6xPW1ZVd">訂單查詢</a>
+        <a href="https://lin.ee/6xPW1ZVd" target="_blank" rel="noopener noreferrer">訂單查詢</a>
       </div>
     </div>
   </footer>
 
-<script>
+  <script>
     const CART_KEY = 'mulivelivek_cart';
+
     function updateCartCount() {
-      const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-      const count = cart.reduce((s, i) => s + (i.qty || 0), 0);
-      document.getElementById('headerCartCount').textContent = count;
+      try {
+        const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        const count = Array.isArray(cart)
+          ? cart.reduce((sum, item) => sum + (parseInt(item.qty, 10) || 0), 0)
+          : 0;
+        const badge = document.getElementById('headerCartCount');
+        if (badge) badge.textContent = count;
+      } catch {
+        // 忽略無效的 localStorage 格式
+      }
     }
-    // 初始化執行一次
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === CART_KEY) updateCartCount();
+    });
+
     updateCartCount();
   </script>
 </body>
