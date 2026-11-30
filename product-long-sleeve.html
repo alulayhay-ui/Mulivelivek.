@@ -5,31 +5,33 @@
   <title>初鹿部落年祭限定水洗長袖｜Mulivelivek</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>
+    /* ... existing code ... */
     :root { --bg: #f7f3ec; --bg-soft: #fffdf8; --card: #ffffff; --border: #e3ddcf; --accent: #c58543; --accent-dark: #92572a; --text: #2f2415; --muted: #7b6d5c; --black: #111111; }
 - { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
     a { color: inherit; text-decoration: none; }
 
-    /* 與首頁完全一致的導覽列樣式 */
-    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); color: #fff; }
-    .header-inner { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: radial-gradient(circle at 30% 20%, #f8e1b4, #c98c46); }
-    .brand-text-main { font-size: 1.1rem; font-weight: 600; }
-    .brand-text-sub { font-size: 0.75rem; color: #f5e3bf; letter-spacing: 0.1em; text-transform: uppercase; }
-    .header-nav { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 500; }
-    .header-nav a:hover { color: #fff; }
-    .header-cart-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.4); font-size: 0.85rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; }
-    .header-cart-pill:hover { background: rgba(0,0,0,0.6); }
-    .header-cart-count { min-width: 20px; height: 20px; border-radius: 999px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; }
+    /* RWD Header */
+/* 導覽列通用樣式 */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); color: #fff; }
+.header-inner { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: radial-gradient(circle at 30% 20%, #f8e1b4, #c98c46); }
+.brand-text-main { font-size: 1.1rem; font-weight: 600; color: #fff; }
+.brand-text-sub { font-size: 0.75rem; color: #f5e3bf; letter-spacing: 0.1em; text-transform: uppercase; }
+.header-nav { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 500; }
+.header-nav a { color: #fff; text-decoration: none; }
+.header-nav a:hover { color: #f5e3bf; }
+.header-cart-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.4); font-size: 0.85rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; color: #fff; }
+.header-cart-pill:hover { background: rgba(0,0,0,0.6); }
+.header-cart-count { min-width: 20px; height: 20px; border-radius: 999px; background: #c58543; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; }
 
-    @media (max-width: 768px) {
-      .header-inner { padding: 10px 16px; }
-      .brand { flex: 1; }
-      .header-nav { order: 3; width: 100%; justify-content: center; margin-top: 12px; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
-      .header-cart-pill { margin-left: auto; }
-    }
-
+@media (max-width: 768px) {
+  .header-inner { padding: 10px 16px; }
+  .brand { flex: 1; }
+  .header-nav { order: 3; width: 100%; justify-content: center; margin-top: 12px; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+  .header-cart-pill { margin-left: auto; }
+}
     /* Product Page */
     .page { max-width: 1100px; margin: 0 auto; padding: 30px 16px 60px; }
     .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
@@ -52,6 +54,7 @@
     .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
     
     .info-panel { display: flex; flex-direction: column; gap: 16px; }
+    /* ... existing code ... */
     .title-main { font-size: 1.8rem; font-weight: 700; margin: 0; line-height: 1.3; }
     .price { font-size: 1.3rem; font-weight: 700; color: var(--accent-dark); }
     
@@ -89,28 +92,31 @@
     .btn-checkout:hover { background: var(--accent-dark); }
     .btn-view { border-color: var(--border); color: var(--text); }
     .btn-view:hover { background: #f9f9f9; }
+  
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-mark"></div>
-        <div class="brand-text">
-          <div class="brand-text-main">Mulivelivek 初鹿部落</div>
-          <div class="brand-text-sub">'inavayan</div>
-        </div>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <div class="brand-text-main">Mulivelivek 初鹿部落</div>
+        <div class="brand-text-sub">'inavayan</div>
       </div>
-      <nav class="header-nav">
-        <a href="index.html">首頁</a>
-        <a href="products.html">所有商品</a>
-        <a href="https://lin.ee/6xPW1ZVd">訂單查詢</a>
-      </nav>
-      <a href="cart.html" class="header-cart-pill">
-        購物車 <span class="header-cart-count" id="headerCartCount">0</span>
-      </a>
     </div>
-  </header>
+    <nav class="header-nav">
+      <a href="index.html">首頁</a>
+      <a href="products.html">所有商品</a>
+      <a href="gallery.html">部落相簿</a>
+      <a href="order-tracking.html">訂單查詢</a>
+    </nav>
+    <a href="cart.html" class="header-cart-pill">
+      購物車 <span class="header-cart-count" id="headerCartCount">0</span>
+    </a>
+  </div>
+</header>
 
   <main class="page">
     <div class="breadcrumb"><a href="index.html">首頁</a> / <a href="products.html">所有商品</a> / <span>限定提袋</span></div>
@@ -128,7 +134,7 @@
           <div class="thumb-item" onclick="switchImage('assets/pic/雷1.jpg', this)">
             <img src="assets/pic/雷1.jpg" alt="產品背面照" onerror="this.onerror=null;this.src='https://placehold.co/400x400?text=背面照'">
           </div>
-          <div class="thumb-item" onclick="switchImage('assets/pic/雷2.jpg', this)">
+            <div class="thumb-item" onclick="switchImage('assets/pic/雷2.jpg', this)">
             <img src="assets/pic/雷2.jpg" alt="產品背面照" onerror="this.onerror=null;this.src='https://placehold.co/400x400?text=背面照'">
           </div>
           <!-- 範例：如果還有第三張圖片
@@ -139,15 +145,20 @@
         </div>
       </div>
       <div class="info-panel">
+ 
         <h1 class="title-main">初鹿部落收穫祭限定提袋</h1>
         <div class="price">NT$ 200</div>
-        <p style="color:var(--muted); font-size:0.95rem; line-height:1.6; margin:0;">蕾菈妮強力代言，屬於vavayan 裙上技藝，漂亮的人都會用～「本圖為設計效果展示，最終呈現以實體為準。」</p>
+          <p style="color:var(--muted); font-size:0.95rem; line-height:1.6; margin:0;">蕾菈妮強力代言，屬於vavayan 裙上技藝，漂亮的人都會用～「本圖為設計效果展示，最終呈現以實體為準。」</p>
         
         <div>
-          <div class="label">顏色</div>
+          <div class="label">尺寸</div>
           <div class="size-row">
-            <button class="size-btn active" onclick="setSize(this, '藍色')">藍色</button>
-            <button class="size-btn active" onclick="setSize(this, '紅色')">紅色</button>
+            <button class="size-btn active" onclick="setSize(this, 'S')">S</button>
+            <button class="size-btn" onclick="setSize(this, 'M')">M</button>
+            <button class="size-btn" onclick="setSize(this, 'L')">L</button>
+            <button class="size-btn" onclick="setSize(this, 'XL')">XL</button>
+            <button class="size-btn" onclick="setSize(this, '2XL')">2XL</button>
+            <button class="size-btn" onclick="setSize(this, '3XL')">3XL</button>
           </div>
         </div>
 
@@ -163,6 +174,8 @@
         <button class="btn-add" id="addToCartBtn">加入購物車</button>
       </div>
     </section>
+
+  
   </main>
 
   <div class="mini-cart-overlay" id="miniCart">
@@ -180,6 +193,7 @@
   </footer>
   
 <script>
+
   const CART_KEY = 'mulivelivek_cart';
 
   // 1. 更新 Header 數字函式 (統一所有頁面邏輯)
@@ -205,7 +219,7 @@
     
     // 更新介面
     updateCartCount();
-    document.getElementById('miniSize').textContent = `(尺寸/款式: ${currentSize} / 數量: ${qty})`;
+    document.getElementById('miniSize').textContent = `(尺寸: ${currentSize} / 數量: ${qty})`;
     document.getElementById('miniCart').style.display = 'flex';
   });
 
@@ -221,7 +235,7 @@
     element.classList.add('active');
   }
 
-  let currentSize = '藍色', qty = 1; // 預設值
+  let currentSize = 'S', qty = 1; // 預設值
   function setSize(btn, size) { 
     document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active')); 
     btn.classList.add('active'); 
