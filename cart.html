@@ -7,59 +7,77 @@
   <style>
     :root { --bg: #f7f3ec; --bg-soft: #fffdf8; --card: #ffffff; --border: #e3ddcf; --accent: #c58543; --accent-dark: #92572a; --text: #2f2415; --muted: #7b6d5c; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column;}
+    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; }
     a { color: inherit; text-decoration: none; }
 
-    /* 統一版 Header (亮色底) */
-    /* 導覽列通用樣式 */
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); color: #fff; }
-.header-inner { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: radial-gradient(circle at 30% 20%, #f8e1b4, #c98c46); }
-.brand-text-main { font-size: 1.1rem; font-weight: 600; color: #fff; }
-.brand-text-sub { font-size: 0.75rem; color: #f5e3bf; letter-spacing: 0.1em; text-transform: uppercase; }
-.header-nav { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 500; }
-.header-nav a { color: #fff; text-decoration: none; }
-.header-nav a:hover { color: #f5e3bf; }
-.header-cart-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.4); font-size: 0.85rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; color: #fff; }
-.header-cart-pill:hover { background: rgba(0,0,0,0.6); }
-.header-cart-count { min-width: 20px; height: 20px; border-radius: 999px; background: #c58543; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; }
+    /* 與首頁完全一致的導覽列樣式 */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); color: #fff; }
+    .header-inner { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: radial-gradient(circle at 30% 20%, #f8e1b4, #c98c46); }
+    .brand-text-main { font-size: 1.1rem; font-weight: 600; }
+    .brand-text-sub { font-size: 0.75rem; color: #f5e3bf; letter-spacing: 0.1em; text-transform: uppercase; }
+    .header-nav { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 500; }
+    .header-nav a:hover { color: #fff; }
+    .header-cart-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,0.4); font-size: 0.85rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; }
+    .header-cart-pill:hover { background: rgba(0,0,0,0.6); }
+    .header-cart-count { min-width: 20px; height: 20px; border-radius: 999px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; }
 
-@media (max-width: 768px) {
-  .header-inner { padding: 10px 16px; }
-  .brand { flex: 1; }
-  .header-nav { order: 3; width: 100%; justify-content: center; margin-top: 12px; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
-  .header-cart-pill { margin-left: auto; }
-}
+    @media (max-width: 768px) {
+      .header-inner { padding: 10px 16px; }
+      .brand { flex: 1; }
+      .header-nav { order: 3; width: 100%; justify-content: center; margin-top: 12px; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+      .header-cart-pill { margin-left: auto; }
+    }
+
     /* Cart Page RWD */
-    .page { flex: 1; max-width: 900px; margin: 0 auto; padding: 30px 16px; width: 100%; }
-    .page-title { font-size: 1.8rem; margin: 0 0 20px; font-weight: 700; color: var(--accent-dark); }
+    .page { flex: 1; max-width: 900px; margin: 0 auto; padding: 30px 16px 60px; width: 100%; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
+    .page-title { font-size: 1.8rem; margin: 0; font-weight: 700; color: var(--accent-dark); }
+    .btn-clear { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
+    .btn-clear:hover { border-color: #c43c3c; color: #c43c3c; background: #fff8f8; }
+
     .cart-shell { background: var(--card); border-radius: 20px; border: 1px solid var(--border); padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
     
     .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px dashed var(--border); gap: 16px; }
     .cart-item:last-child { border-bottom: none; }
-    .item-info { flex: 1; }
-    .item-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
-    .item-meta { font-size: 0.9rem; color: var(--muted); }
-    .item-price { font-size: 1.1rem; font-weight: 700; color: var(--accent-dark); white-space: nowrap; }
-    .btn-remove { border: none; background: #fffdf8; color: #c43c3c; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; flex-shrink: 0; transition: 0.2s; }
+    .item-info { flex: 1; min-width: 0; }
+    .item-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+    .item-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+    
+    .size-select { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); font-size: 0.85rem; font-weight: 600; cursor: pointer; outline: none; }
+    .size-select:focus { border-color: var(--accent); }
+
+    .item-controls { display: flex; align-items: center; gap: 20px; }
+    .qty-control { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: var(--bg-soft); }
+    .qty-btn { width: 32px; height: 32px; border: none; background: transparent; color: var(--text); font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
+    .qty-btn:hover { background: #efe7da; }
+    .qty-val { min-width: 34px; text-align: center; font-size: 0.95rem; font-weight: 600; }
+
+    .item-price { font-size: 1.1rem; font-weight: 700; color: var(--accent-dark); white-space: nowrap; min-width: 90px; text-align: right; }
+    .btn-remove { border: none; background: #fffdf8; color: #c43c3c; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; flex-shrink: 0; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
     .btn-remove:hover { background: #fce8e8; }
 
-    .actions { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--border); padding-top: 24px; }
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
+    .empty-state p { font-size: 1.1rem; margin: 0 0 20px; }
+
+    .actions { margin-top: 24px; display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px solid var(--border); padding-top: 24px; gap: 16px; }
     .total-area { text-align: right; }
-    .total-text { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+    .total-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 4px; }
+    .total-text { font-size: 1.35rem; font-weight: 700; margin-bottom: 14px; }
     
     .btn { padding: 14px 28px; background: var(--accent); color: #fff; border-radius: 99px; border: none; font-size: 1.05rem; font-weight: 600; cursor: pointer; text-align: center; display: inline-block; transition: 0.2s; }
-    .btn:hover { background: var(--accent-dark); }
+    .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { border-color: var(--accent); }
+    .btn-outline:hover { border-color: var(--accent); background: transparent; color: var(--accent-dark); }
 
     @media (max-width: 600px) {
       .cart-shell { padding: 16px; }
-      .cart-item { flex-direction: column; align-items: flex-start; position: relative; padding: 16px 0; }
-      .btn-remove { position: absolute; top: 16px; right: 0; background: transparent; }
-      .item-price { align-self: flex-end; margin-top: 8px; font-size: 1.2rem; }
-      .actions { flex-direction: column-reverse; gap: 20px; align-items: stretch; }
+      .cart-item { flex-direction: column; align-items: stretch; position: relative; padding: 16px 36px 16px 0; }
+      .btn-remove { position: absolute; top: 14px; right: 0; background: transparent; }
+      .item-controls { justify-content: space-between; margin-top: 10px; width: 100%; }
+      .item-price { font-size: 1.15rem; }
+      .actions { flex-direction: column-reverse; gap: 16px; align-items: stretch; }
       .total-area { text-align: center; }
       .total-text { font-size: 1.5rem; }
       .btn { width: 100%; }
@@ -67,101 +85,206 @@
   </style>
 </head>
 <body>
-  <!-- 統一 Header -->
   <header class="site-header">
-  <div class="header-inner">
-    <div class="brand">
-      <div class="brand-mark"></div>
-      <div class="brand-text">
-        <div class="brand-text-main">Mulivelivek 初鹿部落</div>
-        <div class="brand-text-sub">'inavayan</div>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <div class="brand-text-main">Mulivelivek 初鹿部落</div>
+          <div class="brand-text-sub">'inavayan</div>
+        </div>
       </div>
+      <nav class="header-nav">
+        <a href="index.html">首頁</a>
+        <a href="products.html">所有商品</a>
+        <a href="https://lin.ee/6xPW1ZVd">訂單查詢</a>
+      </nav>
+      <a href="cart.html" class="header-cart-pill">
+        購物車 <span class="header-cart-count" id="headerCartCount">0</span>
+      </a>
     </div>
-    <nav class="header-nav">
-      <a href="index.html">首頁</a>
-      <a href="products.html">所有商品</a>
-      <a href="gallery.html">部落相簿</a>
-       <a href="order-tracking.html">訂單查詢</a>
-     
-    </nav>
-    <a href="cart.html" class="header-cart-pill">
-      購物車 <span class="header-cart-count" id="headerCartCount">0</span>
-    </a>
-  </div>
-</header>
+  </header>
 
   <main class="page">
-    <h1 class="page-title">您的購物車</h1>
+    <div class="page-header">
+      <h1 class="page-title">您的購物車</h1>
+      <button type="button" class="btn-clear" id="clearCartBtn" onclick="clearCart()" style="display:none;">清空購物車</button>
+    </div>
+
     <div class="cart-shell">
       <div id="cartList"></div>
       
-      <div class="actions">
-        <!-- 連回商品頁 -->
+      <div class="actions" id="cartActions">
         <a href="products.html" class="btn btn-outline">繼續購物</a>
         <div class="total-area">
+          <div class="total-sub" id="cartSummary">共 0 件商品</div>
           <div class="total-text">總計: <span id="cartTotal" style="color:var(--accent-dark);">NT$ 0</span></div>
-          <!-- 確認導向最新的 checkout.html -->
-          <a href="checkout.html" class="btn" id="checkoutBtn" style="text-decoration:none; display:inline-block;">下一步，前往結帳</a>
+          <a href="checkout.html" class="btn" id="checkoutBtn">下一步，前往結帳</a>
         </div>
       </div>
     </div>
   </main>
 
   <script>
-    // 修正了儲存 Key 與商品頁/結帳頁同步
     const CART_KEY = 'mulivelivek_cart';
-    function loadCart() { try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { return []; } }
-    
+    const AVAILABLE_SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 讀取並自動合併同名稱、同尺寸、同單價的商品
+    function loadCart() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        if (!Array.isArray(raw)) return [];
+        const merged = [];
+        raw.forEach(item => {
+          const name = item.name || item.style || '商品';
+          const size = item.size || 'S';
+          const price = Number(item.price) || 0;
+          const qty = Math.max(1, parseInt(item.qty || item.quantity, 10) || 1);
+
+          const existing = merged.find(m => m.name === name && m.size === size && m.price === price);
+          if (existing) {
+            existing.qty += qty;
+          } else {
+            merged.push({ name, size, qty, price });
+          }
+        });
+        if (merged.length !== raw.length) {
+          saveCart(merged);
+        }
+        return merged;
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+
     function render() {
       const cart = loadCart();
       const list = document.getElementById('cartList');
       const totalEl = document.getElementById('cartTotal');
-      const checkoutBtn = document.getElementById('checkoutBtn');
+      const summaryEl = document.getElementById('cartSummary');
+      const actionsEl = document.getElementById('cartActions');
+      const clearBtn = document.getElementById('clearCartBtn');
       const headerCount = document.getElementById('headerCartCount');
       
-      let totalQty = 0;
-      
-      if(cart.length === 0) {
-        list.innerHTML = '<div style="text-align:center; padding:40px 20px; color:var(--muted); font-size:1.1rem;">您的購物車空空的，去逛逛吧！</div>';
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <p>您的購物車空空的，去逛逛吧！</p>
+            <a href="products.html" class="btn">前往選購商品</a>
+          </div>
+        `;
         totalEl.textContent = 'NT$ 0';
-        checkoutBtn.style.opacity = '0.5';
-        checkoutBtn.style.pointerEvents = 'none';
+        summaryEl.textContent = '共 0 件商品';
         headerCount.textContent = '0';
+        actionsEl.style.display = 'none';
+        clearBtn.style.display = 'none';
         return;
       }
-      
-      let html = '', total = 0;
+
+      actionsEl.style.display = 'flex';
+      clearBtn.style.display = 'inline-block';
+
+      let html = '';
+      let total = 0;
+      let totalQty = 0;
+
       cart.forEach((item, idx) => {
-        // 修正屬性名稱：支援 item.name 與 item.qty
-        const itemName = item.name || item.style || '商品';
-        const itemQty = item.qty || item.quantity || 1;
-        const sub = (item.price || 0) * itemQty; 
+        const sub = item.price * item.qty;
         total += sub;
-        totalQty += itemQty;
-        
+        totalQty += item.qty;
+
+        const sizeOptions = AVAILABLE_SIZES.includes(item.size)
+          ? AVAILABLE_SIZES
+          : [item.size, ...AVAILABLE_SIZES];
+
+        const selectHtml = `
+          <select class="size-select" aria-label="選擇尺寸" onchange="changeSize(${idx}, this.value)">
+            ${sizeOptions.map(s => `<option value="${escapeHtml(s)}" ${s === item.size ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+          </select>
+        `;
+
         html += `
           <div class="cart-item">
             <div class="item-info">
-              <div class="item-title">${itemName}</div>
-              <div class="item-meta">尺寸: <strong>${item.size || 'F'}</strong> ｜ 數量: <strong>${itemQty}</strong></div>
+              <div class="item-title">${escapeHtml(item.name)}</div>
+              <div class="item-meta">
+                <span>尺寸: ${selectHtml}</span>
+                <span>單價: NT$ ${item.price.toLocaleString()}</span>
+              </div>
             </div>
-            <div class="item-price">NT$ ${sub}</div>
-            <button class="btn-remove" onclick="removeItem(${idx})">×</button>
+            <div class="item-controls">
+              <div class="qty-control">
+                <button type="button" class="qty-btn" aria-label="減少數量" onclick="changeQty(${idx}, -1)">−</button>
+                <span class="qty-val">${item.qty}</span>
+                <button type="button" class="qty-btn" aria-label="增加數量" onclick="changeQty(${idx}, 1)">＋</button>
+              </div>
+              <div class="item-price">NT$ ${sub.toLocaleString()}</div>
+            </div>
+            <button type="button" class="btn-remove" title="移除商品" aria-label="移除商品" onclick="removeItem(${idx})">×</button>
           </div>
         `;
       });
-      list.innerHTML = html; 
-      totalEl.textContent = 'NT$ ' + total;
+
+      list.innerHTML = html;
+      totalEl.textContent = 'NT$ ' + total.toLocaleString();
+      summaryEl.textContent = `共 ${totalQty} 件商品`;
       headerCount.textContent = totalQty;
-      checkoutBtn.style.opacity = '1';
-      checkoutBtn.style.pointerEvents = 'auto';
+    }
+
+    function changeQty(idx, delta) {
+      const cart = loadCart();
+      if (!cart[idx]) return;
+      const nextQty = cart[idx].qty + delta;
+      if (nextQty <= 0) {
+        removeItem(idx);
+        return;
+      }
+      cart[idx].qty = nextQty;
+      saveCart(cart);
+      render();
+    }
+
+    function changeSize(idx, newSize) {
+      const cart = loadCart();
+      if (!cart[idx]) return;
+      cart[idx].size = newSize;
+      saveCart(cart);
+      render(); // loadCart 會自動合併相同尺寸項目
     }
 
     function removeItem(idx) {
-      const cart = loadCart(); cart.splice(idx, 1);
-      localStorage.setItem(CART_KEY, JSON.stringify(cart)); 
-      render();
+      const cart = loadCart();
+      if (!cart[idx]) return;
+      if (confirm(`確定要移除「${cart[idx].name} (${cart[idx].size})」嗎？`)) {
+        cart.splice(idx, 1);
+        saveCart(cart);
+        render();
+      }
     }
+
+    function clearCart() {
+      if (confirm('確定要清空購物車內的所有商品嗎？')) {
+        localStorage.removeItem(CART_KEY);
+        render();
+      }
+    }
+
+    // 跨分頁同步購物車狀態
+    window.addEventListener('storage', (e) => {
+      if (e.key === CART_KEY) render();
+    });
 
     render();
   </script>
