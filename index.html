@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>
     :root { --bg: #f7f3ec; --bg-soft: #fffdf8; --card: #ffffff; --border: #e3ddcf; --accent: #c58543; --accent-dark: #92572a; --text: #2f2415; --muted: #7b6d5c; --black: #1b130b; }
-    * { box-sizing: border-box; }
+- { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
 
@@ -92,26 +92,6 @@
       .footer-inner { grid-template-columns: 1fr; text-align: center; gap: 24px; }
       .footer-bottom { flex-direction: column; text-align: center; align-items: center; }
       .footer-social, .footer-payments { justify-content: center; display: flex; gap: 8px; margin-top: 8px; }
-    }
-
-    .ai-fab { position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(197, 133, 67, 0.4); cursor: pointer; z-index: 100; font-size: 1.8rem; transition: 0.2s; }
-    .ai-fab:hover { transform: scale(1.08); background: var(--accent-dark); }
-    .ai-chat-window { position: fixed; bottom: 100px; right: 24px; width: 350px; max-width: calc(100vw - 32px); height: 500px; max-height: calc(100vh - 120px); background: #fff; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); border: 1px solid var(--border); display: none; flex-direction: column; z-index: 100; overflow: hidden; }
-    .ai-header { background: linear-gradient(135deg, #fffdf8, #f7f3ec); padding: 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .ai-title { font-weight: 700; font-size: 1rem; color: var(--accent-dark); }
-    .ai-close { cursor: pointer; font-size: 1.5rem; color: var(--muted); line-height: 1; }
-    .ai-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem; }
-    .msg { padding: 12px 16px; border-radius: 16px; max-width: 85%; line-height: 1.5; }
-    .msg-ai { background: #f0e7d9; align-self: flex-start; border-bottom-left-radius: 4px; color: var(--text); }
-    .msg-user { background: var(--accent); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .ai-input-area { padding: 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; background: #fff; }
-    .ai-input { flex: 1; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--border); outline: none; font-size: 0.95rem; }
-    .ai-input:focus { border-color: var(--accent); }
-    .ai-send { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--accent); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
-    
-    @media (max-width: 400px) {
-      .ai-chat-window { right: 16px; width: calc(100vw - 32px); }
-      .ai-fab { bottom: 16px; right: 16px; }
     }
   </style>
 </head>
@@ -222,27 +202,6 @@
       </div>
     </div>
   </footer>
-
-  <div class="ai-fab" id="aiFab">✨</div>
-  <div class="ai-chat-window" id="aiWindow">
-    <div class="ai-header">
-      <div class="ai-title">✨ 部落萬事通 AI</div>
-      <div class="ai-close" id="aiClose">×</div>
-    </div>
-    <div class="ai-messages" id="aiMessages">
-      <div class="msg msg-ai">
-        'inavayan！你好，我是 Mulivelivek 的部落小幫手 ✨<br>
-        你可以問我關於：<br>
-        1. 部落的故事與文化<br>
-        2. 簡單的卑南語<br>
-        3. 這次年祭限定商品的細節
-      </div>
-    </div>
-    <div class="ai-input-area">
-      <input type="text" class="ai-input" id="aiInput" placeholder="想問什麼呢？">
-      <button class="ai-send" id="aiSend">➤</button>
-    </div>
-  </div>
 
 <script>
     const CART_KEY = 'mulivelivek_cart';
