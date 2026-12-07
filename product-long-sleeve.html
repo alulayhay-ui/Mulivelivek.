@@ -185,16 +185,22 @@
     .product-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.65; margin: 0; }
 
     .label { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+    .size-group-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin: 10px 0 6px;
+    }
     .size-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .size-btn {
-      min-width: 54px;
-      padding: 10px 16px;
+      min-width: 58px;
+      padding: 10px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #fff;
       color: var(--text);
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       transition: 0.2s;
     }
@@ -393,10 +399,10 @@
     <section class="product-shell">
       <div class="image-gallery">
         <div class="main-image-view">
-          <img id="mainDisplay" src="assets/pic/2026年祭衣服 尺寸_工作區域 1.jpg" alt="初鹿部落收穫祭限定提袋" onerror="this.onerror=null;this.src='https://placehold.co/800x800?text=商品圖片'">
+          <img id="mainDisplay" src="assets/pic/2026年祭衣服 尺寸_工作區域 1.jpg" alt="初鹿部落年祭限定" onerror="this.onerror=null;this.src='https://placehold.co/800x800?text=商品圖片'">
         </div>
         <div class="thumb-list">
-           <div class="thumb-item active" onclick="switchImage('assets/pic/2026年祭衣服 尺寸_工作區域 1.jpg', this)">
+          <div class="thumb-item active" onclick="switchImage('assets/pic/2026年祭衣服 尺寸_工作區域 1.jpg', this)">
             <img src="assets/pic/2026年祭衣服 尺寸_工作區域 1.jpg" alt="尺寸" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/400x400?text=尺寸'">
           </div>
           <div class="thumb-item" onclick="switchImage('assets/pic/26年祭衣服 雙人.JPEG', this)">
@@ -408,27 +414,36 @@
           <div class="thumb-item" onclick="switchImage('assets/pic/26年祭衣服 背 (1).png', this)">
             <img src="assets/pic/26年祭衣服 背 (1).png" alt="產品細節照 2" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/400x400?text=細節照2'">
           </div>
-          
         </div>
       </div>
 
       <div class="info-panel">
-        <h1 class="title-main">初鹿部落年祭限定-</h1>
-        <div class="price">NT$ 450</div>
+        <h1 class="title-main">初鹿部落年祭限定</h1>
+        <div class="price" id="priceDisplay">NT$ 450</div>
         <p class="product-desc">現今的初鹿部落，是由 Mulivelivek、Kaytasan、Vavungan、Danadannaw、Finatalay、Vangkiw 與 Uvavangan 這七個部落，
           循著時間的脈絡依序遷徙，最終在 Pa'aliwan 這片土地上交織、紮根而成的家園；並由五大家族世世代代肩負起守護祖靈記憶與文化命脈的使命。<br />
 如今，當代的我們再次牽起彼此的雙手，如同傳統圍舞般緊緊圍繞著這片土地，在世代的呼應與團結之中，讓初鹿部落的生命力愈發深厚、日益壯大。
           <br />「本圖為設計效果展示，最終呈現以實體為準。」</p>
         
         <div>
-          <div class="label">尺寸(衣長較長下單前請仔細看！)</div>
+          <div class="label">尺寸（衣長較長下單前請仔細看！）</div>
+          <div class="size-group-label">成人尺寸（NT$ 450）</div>
           <div class="size-row">
-            <button type="button" class="size-btn active" onclick="setSize(this, 'S')">S</button>
-            <button type="button" class="size-btn" onclick="setSize(this, 'M')">M</button>
-            <button type="button" class="size-btn" onclick="setSize(this, 'L')">L</button>
-            <button type="button" class="size-btn" onclick="setSize(this, 'XL')">XL</button>
-            <button type="button" class="size-btn" onclick="setSize(this, '2XL')">2XL</button>
-          
+            <button type="button" class="size-btn active" onclick="setSize(this, 'S', 450)">S</button>
+            <button type="button" class="size-btn" onclick="setSize(this, 'M', 450)">M</button>
+            <button type="button" class="size-btn" onclick="setSize(this, 'L', 450)">L</button>
+            <button type="button" class="size-btn" onclick="setSize(this, 'XL', 450)">XL</button>
+            <button type="button" class="size-btn" onclick="setSize(this, '2XL', 450)">2XL</button>
+          </div>
+
+          <div class="size-group-label">兒童尺寸（NT$ 350）</div>
+          <div class="size-row">
+            <button type="button" class="size-btn" onclick="setSize(this, '100cm', 350)">100cm</button>
+            <button type="button" class="size-btn" onclick="setSize(this, '110cm', 350)">110cm</button>
+            <button type="button" class="size-btn" onclick="setSize(this, '120cm', 350)">120cm</button>
+            <button type="button" class="size-btn" onclick="setSize(this, '130cm', 350)">130cm</button>
+            <button type="button" class="size-btn" onclick="setSize(this, '140cm', 350)">140cm</button>
+            <button type="button" class="size-btn" onclick="setSize(this, '150cm', 350)">150cm</button>
           </div>
         </div>
 
@@ -484,9 +499,10 @@
   <script>
     const CART_KEY = 'mulivelivek_cart';
     const PRODUCT_NAME = '初鹿部落年祭限定';
-    const PRODUCT_PRICE = 450;
+    const ADULT_PRICE = 450;
 
     let currentSize = 'S';
+    let currentPrice = ADULT_PRICE;
     let qty = 1;
 
     function getCart() {
@@ -506,7 +522,7 @@
     }
 
     function openMiniCart() {
-      document.getElementById('miniSize').textContent = `尺寸：${currentSize} ／ 數量：${qty}`;
+      document.getElementById('miniSize').textContent = `尺寸：${currentSize}（NT$ ${currentPrice}）／ 數量：${qty}`;
       document.getElementById('miniCart').style.display = 'flex';
     }
 
@@ -517,7 +533,7 @@
     document.getElementById('addToCartBtn').addEventListener('click', () => {
       const cart = getCart();
       const existing = cart.find(
-        item => item.name === PRODUCT_NAME && item.size === currentSize && Number(item.price) === PRODUCT_PRICE
+        item => item.name === PRODUCT_NAME && item.size === currentSize && Number(item.price) === currentPrice
       );
 
       if (existing) {
@@ -527,7 +543,7 @@
           name: PRODUCT_NAME,
           size: currentSize,
           qty: qty,
-          price: PRODUCT_PRICE
+          price: currentPrice
         });
       }
 
@@ -552,10 +568,12 @@
       element.classList.add('active');
     }
 
-    function setSize(btn, size) {
+    function setSize(btn, size, price) {
       document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       currentSize = size;
+      currentPrice = price;
+      document.getElementById('priceDisplay').textContent = `NT$ ${currentPrice}`;
     }
 
     function updateQty(delta) {
